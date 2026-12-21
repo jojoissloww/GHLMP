@@ -1,29 +1,29 @@
-GHLMP v3 — rebuilt from the uploaded GHLMP v2 ZIP
+GHLMP V3.1 — category-based redesign and lifting XP
 
 Files:
 - index.html
 - service-worker.js
 - manifest.webmanifest
 - icon.svg
+- README.txt
 
-Install/update:
-1. Export a backup from your current GHLMP v2 Settings page before replacing files.
-2. Upload all four files to the ROOT of your GitHub Pages repository, replacing the existing files.
-3. Commit the changes and wait for GitHub Pages to deploy.
-4. Open the site in Safari and refresh. If the installed app shows the old version, open the site in Safari first, refresh, then reopen the home-screen app.
-5. Restore your JSON backup from Profile & Settings > Backup & restore.
+Update:
+1. In your GitHub Pages repository, upload all five files to the repository ROOT, replacing files with matching names.
+2. Commit the changes.
+3. Wait for GitHub Pages to deploy.
+4. Open the website in Safari and refresh it, then reopen the home-screen app.
+5. If the app still shows the previous version, close it fully, refresh the website in Safari, and reopen the home-screen app.
 
-Data:
-- The app retains the same localStorage key ('ghlmp') and migrates existing task/goal entries into the v3 data shape where possible.
-- Local browser data is not automatically transferred between devices or browsers. Keep a backup.
-- Profile picture uploads are stored locally; use a reasonably small image.
+What changed:
+- Main navigation is organized around Home, the five categories (Physical, Spiritual, Intelligence, Social, Work), and Calendar.
+- Category pages contain their related tasks, goals, logs, and reviews. Physical includes lifting progression, stats, PRs, workout history, and weekly review.
+- Calendar remains available, including tasks, events, goal deadlines, and scheduled workouts.
+- Lifting XP is calculated from recorded training volume (sets × reps × weight), with kilograms converted to pounds for consistent scoring. Each workout is capped at 250 XP. No XP is awarded for testing unsafe maximums; use controlled, appropriate training loads.
+- Lifting ranks now have 18 stages: Wood, Bronze, Silver, Gold, Platinum, and Diamond, each with I/II/III levels.
+- Added smoother page transitions, category tiles, updated cards, and XP progress display.
+- Existing local data continues using the same 'ghlmp' storage key. Existing completed lifting sessions receive calculated XP when V3.1 first loads.
 
-Included:
-- Redesigned colorful responsive interface, dashboard, task and goal pages, calendar, event scheduling, workout scheduling, lifting log, routines, exercise library, PR tracking, rank milestones, prayer catalog, Bible reading log, profile, theme settings, task history/timers, statistics, weekly reviews, journal, and JSON backup/restore.
-
-Notes / current limitations:
-- Liftoff is replaced by GHLMP's own manual lifting tracker.
-- Cronometer is not connected; continue using it independently for nutrition.
-- Browser-based GHLMP cannot directly read Apple Health data in this build.
-- Calendar entries are stored locally. Browser push notifications and automatic background sync are not included.
-- Lifting ranks reflect recorded session/PR milestones, not strength standards or comparison with other people.
+Important:
+- Export a backup before replacing files if you have data you want to keep.
+- Data remains stored in the browser on this device. Keep backups.
+- Cronometer is not connected; continue using it independently.
