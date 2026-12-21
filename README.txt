@@ -1,29 +1,34 @@
-GHLMP V3.1 — category-based redesign and lifting XP
+GHLMP V3.2 — unified life-management and lifting routines
 
-Files:
+Files included:
 - index.html
 - service-worker.js
 - manifest.webmanifest
 - icon.svg
 - README.txt
 
-Update:
-1. In your GitHub Pages repository, upload all five files to the repository ROOT, replacing files with matching names.
-2. Commit the changes.
-3. Wait for GitHub Pages to deploy.
-4. Open the website in Safari and refresh it, then reopen the home-screen app.
-5. If the app still shows the previous version, close it fully, refresh the website in Safari, and reopen the home-screen app.
+V3.2 changes
+- Fixed task completion tracking and live completion percentages. Recurring daily, weekly and monthly tasks track completion by date, so completing today's instance does not mark every future instance complete.
+- Added one Categories hub containing Physical, Spiritual, Intelligence, Social and Work. These categories are no longer separate top-level navigation tabs.
+- Added dedicated Tasks and Goals navigation pages.
+- Expanded goal management with descriptions, achievement instructions, priorities, statuses, deadlines, checkable milestones and progress tracking.
+- Improved task creation and editing with recurrence, scheduling, descriptions, action guides and optional timers.
+- Connected scheduled and recurring tasks to the calendar, alongside events, goal deadlines and workouts.
+- Made Lifting a standalone main section.
+- Added reusable workout routine builders using the exercise library. Each exercise in a routine can have multiple sets, and every set has its own reps and weight.
+- Workout logging can start from a saved routine and retains per-set values in workout history. Supports lb and kg.
+- Lifting XP is calculated from recorded training volume, with a per-session cap. Use controlled, appropriate training loads; no bonus is awarded for testing unsafe maximums.
+- Updated the visual system with richer gradients, typography, card styling and the existing accent-color / light-dark appearance controls.
+- Preserves the existing localStorage key (`ghlmp`) so existing data is migrated rather than intentionally reset.
 
-What changed:
-- Main navigation is organized around Home, the five categories (Physical, Spiritual, Intelligence, Social, Work), and Calendar.
-- Category pages contain their related tasks, goals, logs, and reviews. Physical includes lifting progression, stats, PRs, workout history, and weekly review.
-- Calendar remains available, including tasks, events, goal deadlines, and scheduled workouts.
-- Lifting XP is calculated from recorded training volume (sets × reps × weight), with kilograms converted to pounds for consistent scoring. Each workout is capped at 250 XP. No XP is awarded for testing unsafe maximums; use controlled, appropriate training loads.
-- Lifting ranks now have 18 stages: Wood, Bronze, Silver, Gold, Platinum, and Diamond, each with I/II/III levels.
-- Added smoother page transitions, category tiles, updated cards, and XP progress display.
-- Existing local data continues using the same 'ghlmp' storage key. Existing completed lifting sessions receive calculated XP when V3.1 first loads.
+UPDATE INSTRUCTIONS
+1. Export a backup from GHLMP before replacing files.
+2. Open your GitHub Pages repository.
+3. Upload all five files from this ZIP to the repository ROOT, replacing files with matching names.
+4. Commit the changes and wait for GitHub Pages to deploy.
+5. Open the website in Safari and refresh it. Then close and reopen the Home Screen app if you use one.
+6. If the old version remains, refresh the website in Safari again; V3.2 uses a new service-worker cache name to replace the older cached app files.
 
-Important:
-- Export a backup before replacing files if you have data you want to keep.
-- Data remains stored in the browser on this device. Keep backups.
-- Cronometer is not connected; continue using it independently.
+DATA
+- Your app data remains stored locally in this browser on this device.
+- Keep regular JSON backups. This version does not sync data across devices or connect directly to Liftoff / Cronometer.
