@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101426"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>GHLMP v4.0</title>
-<link rel="manifest" href="manifest.webmanifest?v=4.0">
+<meta name="theme-color" content="#101426"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>GHLMP v4.1</title>
+<link rel="manifest" href="manifest.webmanifest?v=4.1">
 <style>
 :root{--bg:#0d1222;--panel:#151d32;--panel2:#202b45;--text:#f5f7ff;--muted:#a9b4cc;--line:#2b3856;--accent:#7c8cff;--accent2:#35d6c2;--pink:#f27eb5;--gold:#f5c86a;--good:#5bd6a2;--bad:#ff7d86;--shadow:0 14px 35px #05091466}
 [data-theme=light]{--bg:#f3f5fb;--panel:#fff;--panel2:#edf0fa;--text:#182039;--muted:#66718b;--line:#dce2f0;--shadow:0 12px 30px #26365a14}
@@ -14,17 +14,17 @@ button,input,textarea,select{font:inherit}button{border:0;cursor:pointer;border-
 .task-item,.goal-item{padding:15px 0}.task-item .item-title{font-size:15px}.task-item details,.goal-item details{margin:9px 0;padding:10px;border-radius:11px;background:var(--panel2)}.task-item summary,.goal-item summary{cursor:pointer;font-weight:750;color:var(--accent)}.subnav button.active{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--pink)));color:#fff;border-color:transparent}.task-item .actions,.goal-item .actions{margin-top:12px}.pagehead p{margin:5px 0 0}.card{backdrop-filter:blur(12px)}button{transition:filter .18s ease,transform .18s ease}button:hover{filter:brightness(1.07)}a{color:var(--accent);font-weight:700}.fieldrow>div{min-width:0}@media(max-width:480px){.pagehead{align-items:flex-start;flex-wrap:wrap}.pagehead>button{width:100%}.fieldrow{grid-template-columns:1fr}.task-item .between{align-items:flex-start}}
 input,textarea,select{touch-action:pan-y}.modal{scrollbar-gutter:stable}#modalRoot{overscroll-behavior:contain}</style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">G</div><div><div class="eyebrow">GENERAL HUMAN LIFE MAXIMIZATION</div><h1>GHLMP</h1></div></div><div class="top-actions"><span class="pill" id="todayLabel">v4.0</span><button class="secondary" id="profileShortcut" aria-label="Profile"><span id="avatarMini">◉</span></button></div></header>
+<header class="top"><div class="brand"><div class="logo">G</div><div><div class="eyebrow">GENERAL HUMAN LIFE MAXIMIZATION</div><h1>GHLMP</h1></div></div><div class="top-actions"><span class="pill" id="todayLabel">v4.1</span><button class="secondary" id="profileShortcut" aria-label="Profile"><span id="avatarMini">◉</span></button></div></header>
 <nav class="nav" id="nav"></nav><main id="app"></main><div class="bottomnote">Your data is stored on this device. Export backups regularly.</div></div>
 <button class="fab hidden" id="fab" aria-label="Add new">+</button><div id="modalRoot"></div><div id="toastRoot"></div>
 <script>
-const KEY='ghlmp', OLD='ghlmp', BUILD='4.0';
+const KEY='ghlmp', OLD='ghlmp', BUILD='4.1';
 const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dateKey(new Date());
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 const defaults=()=>({version:3.5,tasks:[],goals:[],events:[],workouts:[],routines:[],exercises:[],prayers:[],readings:[],journal:[],reviews:[],notes:'',morals:['Be on guard.','Stay true to your word.','Be humble.','Be courageous.','Be strong.','Shoot your shot.','Do not draw attention unless there is no other way.','Keep to yourself.','Be smart with decisions.','If a goal does not clash with the first nine rules, do everything possible to reach it.'],profile:{name:'',location:'',age:'',height:'',weight:'',photo:''},theme:'dark',accent:'#818cff',focus:'',focusDate:today(),calendarMode:'month',library:[],xpLedger:{days:{},goalsAwarded:[],goalsPenalized:[],categories:{Physical:0,Spiritual:0,Intelligence:0,Social:0,Work:0},overall:0},liftingWeeklyAwards:[]});
 let data;try{data={...defaults(),...JSON.parse(localStorage.getItem(KEY)||'{}')};data.profile={...defaults().profile,...(data.profile||{})};for(const k of Object.keys(defaults()))if(data[k]===undefined)data[k]=defaults()[k]}catch(e){data=defaults()}
-function migrate(){data.version=4.0;data.library=data.library||[];data.xpLedger={days:{},goalsAwarded:[],goalsPenalized:[],categories:{Physical:0,Spiritual:0,Intelligence:0,Social:0,Work:0},overall:0,...(data.xpLedger||{})};data.xpLedger.categories={Physical:0,Spiritual:0,Intelligence:0,Social:0,Work:0,...(data.xpLedger.categories||{})};data.xpLedger.goalsAwarded=data.xpLedger.goalsAwarded||[];data.xpLedger.goalsPenalized=data.xpLedger.goalsPenalized||[];data.xpLedger.days=data.xpLedger.days||{};data.liftingWeeklyAwards=data.liftingWeeklyAwards||[];data.routines=(data.routines||[]).map(r=>({...r,exercises:(r.exercises||[]).map(e=>({...e,setsData:e.setsData||Array.from({length:Math.max(1,+e.sets||3)},()=>({reps:+e.reps||8,weight:+e.weight||0}))}))}));data.exercises=(data.exercises||[]).map(e=>({...e,prs:e.prs||[],trackPR:e.trackPR!==false,photos:e.photos||[]}));data.workouts=(data.workouts||[]).map(w=>({...w,xp:Number.isFinite(+w.xp)?+w.xp:workoutXP(w)}));data.tasks=(data.tasks||[]).map(t=>({...t,id:t.id||uid(),created:t.created||today(),scheduled:t.scheduled||t.due||'',time:t.time||'',duration:t.duration||0,elapsed:t.elapsed||0,completedAt:t.completedAt||'',recurrence:t.recurrence||'none',completedDates:t.completedDates||(t.done&&['daily','weekly','monthly'].includes(t.recurrence)?[today()]:[]),completedPeriods:t.completedPeriods||[]}));data.goals=(data.goals||[]).map(g=>({...g,id:g.id||uid(),deadline:g.deadline||'',progress:Number(g.progress)||0,milestones:g.milestones||'',categories:Array.isArray(g.categories)?g.categories:(g.category?[g.category]:['Physical']),xpAwarded:!!g.xpAwarded,xpPenaltyApplied:!!g.xpPenaltyApplied}));data.journal=(data.journal||[]).map(j=>({...j,photos:j.photos|| (j.photo?[j.photo]:[])}));}
+function migrate(){data.version=4.1;data.library=data.library||[];data.xpLedger={days:{},goalsAwarded:[],goalsPenalized:[],categories:{Physical:0,Spiritual:0,Intelligence:0,Social:0,Work:0},overall:0,...(data.xpLedger||{})};data.xpLedger.categories={Physical:0,Spiritual:0,Intelligence:0,Social:0,Work:0,...(data.xpLedger.categories||{})};data.xpLedger.goalsAwarded=data.xpLedger.goalsAwarded||[];data.xpLedger.goalsPenalized=data.xpLedger.goalsPenalized||[];data.xpLedger.days=data.xpLedger.days||{};data.liftingWeeklyAwards=data.liftingWeeklyAwards||[];data.routines=(data.routines||[]).map(r=>({...r,exercises:(r.exercises||[]).map(e=>({...e,setsData:e.setsData||Array.from({length:Math.max(1,+e.sets||3)},()=>({reps:+e.reps||8,weight:+e.weight||0}))}))}));data.exercises=(data.exercises||[]).map(e=>({...e,prs:e.prs||[],trackPR:e.trackPR!==false,photos:e.photos||[]}));data.workouts=(data.workouts||[]).map(w=>({...w,xp:Number.isFinite(+w.xp)?+w.xp:workoutXP(w)}));data.tasks=(data.tasks||[]).map(t=>({...t,id:t.id||uid(),created:t.created||today(),scheduled:t.scheduled||t.due||'',time:t.time||'',duration:t.duration||0,elapsed:t.elapsed||0,completedAt:t.completedAt||'',recurrence:t.recurrence||'none',completedDates:t.completedDates||(t.done&&['daily','weekly','monthly'].includes(t.recurrence)?[today()]:[]),completedPeriods:t.completedPeriods||[]}));data.goals=(data.goals||[]).map(g=>({...g,id:g.id||uid(),deadline:g.deadline||'',progress:Number(g.progress)||0,milestones:g.milestones||'',categories:Array.isArray(g.categories)?g.categories:(g.category?[g.category]:['Physical']),xpAwarded:!!g.xpAwarded,xpPenaltyApplied:!!g.xpPenaltyApplied}));data.journal=(data.journal||[]).map(j=>({...j,photos:j.photos|| (j.photo?[j.photo]:[])}));}
 migrate();
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let page='home',subpage='',monthCursor=new Date(),selectedDate=today(),timer=null,timerStart=0,timerTask=null,timerElapsed=0;
@@ -146,8 +146,44 @@ function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'app
 async function restoreData(){let f=$('#restoreFile').files[0];if(!f)return toast('Choose a backup JSON file.');try{let x=JSON.parse(await f.text());if(!Array.isArray(x.tasks)||!Array.isArray(x.goals))throw Error('Invalid');if(!confirm('Restore this backup? Current data will be replaced.'))return;data={...defaults(),...x};migrate();persist();render();toast('Backup restored')}catch(e){toast('That backup file is not valid')}}
 // Delegated task completion handler: remains active when task cards are replaced or moved between pages.
 $('#app').addEventListener('change',e=>{let x=e.target.closest('[data-checktask]');if(!x)return;let t=data.tasks.find(t=>t.id===x.dataset.checktask),day=x.dataset.checkdate||today();if(!t)return;if(['daily','weekly','monthly'].includes(t.recurrence)){let key=taskPeriodKey(t,day);t.completedPeriods=t.completedPeriods||[];t.completedPeriods=x.checked?[...new Set([...t.completedPeriods,key])]:t.completedPeriods.filter(k=>k!==key)}else{t.done=x.checked;t.completedAt=x.checked?new Date().toISOString():'';t.completedOn=x.checked?today():''}persist();render()},true);
-// Capture these two actions at the app root so they remain reliable after page re-renders.
-$('#app').addEventListener('click',e=>{let b=e.target.closest('#newExercise,#logWorkout');if(!b)return;e.preventDefault();e.stopPropagation();if(b.id==='newExercise')addExercise();else logWorkout()},true);
+// 4.1 interaction repair: delegate core actions from the stable app root.
+// This avoids relying on listeners attached to elements that are replaced by render().
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-goto]');
+  if(!b || !$('#app').contains(b)) return;
+  const id=b.id, d=b.dataset;
+  let action=null;
+  if(id==='newTask') action=()=>addTask();
+  else if(id==='newGoal') action=()=>addGoal();
+  else if(id==='newRoutine') action=()=>addRoutine();
+  else if(id==='newExercise') action=()=>addExercise();
+  else if(id==='logWorkout') action=()=>logWorkout();
+  else if(d.goto) action=()=>go(d.goto);
+  else if(d.edittask) action=()=>editTask(d.edittask);
+  else if(d.editgoal) action=()=>editGoal(d.editgoal);
+  else if(d.deletetask) action=()=>deleteTask(d.deletetask);
+  else if(d.deletegoal) action=()=>deleteGoal(d.deletegoal);
+  else if(d.editRoutine) action=()=>editRoutine(d.editRoutine);
+  else if(d.deleteRoutine) action=()=>{const r=data.routines.find(x=>x.id===d.deleteRoutine);if(!r||!confirm(`Delete routine “${r.name}”?`))return;data.routines=data.routines.filter(x=>x.id!==r.id);persist();render();toast('Routine deleted')};
+  else if(d.useRoutine) action=()=>logWorkout(data.routines.find(r=>r.id===d.useRoutine));
+  else if(d.editExercise) action=()=>editExercise(d.editExercise);
+  else if(d.deleteExercise) action=()=>{const ex=data.exercises.find(x=>x.id===d.deleteExercise);if(!ex||!confirm(`Delete exercise “${ex.name}” from the library and saved routines? Past workout history will be preserved.`))return;data.exercises=data.exercises.filter(x=>x.id!==ex.id);data.routines=data.routines.map(r=>({...r,exercises:(r.exercises||[]).filter(x=>x.exerciseId!==ex.id)}));persist();render();toast('Exercise deleted')};
+  else if(d.viewworkout) action=()=>{const w=data.workouts.find(x=>x.id===d.viewworkout);if(w)modal(esc(w.name),`<div class="tiny muted">${esc(w.date)} · +${w.xp||0} XP · ${esc(w.unit||'lb')}</div>${(w.exercises||[]).map(ex=>`<div class="item"><b>${esc(ex.name)}</b>${(ex.setsData||[]).map((set,i)=>`<div class="tiny muted">Set ${i+1}: ${set.reps} reps × ${set.weight} ${esc(w.unit||'lb')}</div>`).join('')}</div>`).join('')}${area('notes','Notes',w.notes)}`,()=>{w.notes=$('#notes').value;persist();closeModal();render()},'Update notes')};
+  if(!action) return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  action();
+},true);
+// Milestone checkboxes also use delegation so they survive list re-rendering.
+$('#app').addEventListener('change',e=>{
+  const x=e.target.closest('[data-goalmilestone]');if(!x)return;
+  e.stopImmediatePropagation();
+  const g=data.goals.find(g=>g.id===x.dataset.goalmilestone);if(!g)return;
+  g.milestones=Array.isArray(g.milestones)?g.milestones:[];
+  const m=g.milestones[+x.dataset.milestoneIndex];if(m)m.done=x.checked;
+  g.progress=g.milestones.length?Math.round(g.milestones.filter(m=>m.done).length/g.milestones.length*100):0;
+  if(g.progress>=100){g.status='Completed';awardGoalXP(g)}else if(g.status==='Completed')g.status='Active';
+  persist();render();
+},true);
 finalizePastDays();evaluateGoalDeadlines();persist();
 render();
 </script></body></html>
