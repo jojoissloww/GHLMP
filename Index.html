@@ -56,11 +56,40 @@ document.addEventListener('change',e=>{
  if(!(x instanceof Element))return;
  const milestone=x.closest('[data-goalmilestone]');
  if(milestone){let g=data.goals.find(g=>String(g.id)===milestone.dataset.goalmilestone);if(!g)return;g.milestones=Array.isArray(g.milestones)?g.milestones:[];let m=g.milestones[+milestone.dataset.milestoneIndex];if(m)m.done=milestone.checked;g.progress=g.milestones.length?Math.round(g.milestones.filter(m=>m.done).length/g.milestones.length*100):0;if(g.progress>=100)g.status='Completed';else if(g.status==='Completed')g.status='Active';persist();render();return}
- const check=x.closest('[data-checktask]');
- if(check){let t=data.tasks.find(t=>String(t.id)===check.dataset.checktask),day=check.dataset.checkdate||today();if(!t)return;if(['daily','weekly','monthly'].includes(t.recurrence)){t.completedDates=Array.isArray(t.completedDates)?t.completedDates:[];t.completedDates=check.checked?[...new Set([...t.completedDates,day])]:t.completedDates.filter(d=>d!==day)}else{t.done=check.checked;t.completedAt=check.checked?new Date().toISOString():''}persist();render();}
 },true);
 document.addEventListener('click',e=>{
  const target=e.target instanceof Element?e.target:null;if(!target)return;
+
+ // iOS-safe delegated task completion: handle checkbox taps directly.
+ const taskCheck=target.closest('input[type="checkbox"][data-checktask]');
+ if(taskCheck){
+   e.preventDefault();
+   e.stopPropagation();
+   const nextChecked=taskCheck.checked;
+   const taskId=String(taskCheck.dataset.checktask||'');
+   const task=data.tasks.find(item=>String(item.id)===taskId);
+   if(!task){toast('Task could not be found.');return;}
+   const day=taskCheck.dataset.checkdate||today();
+   taskCheck.checked=nextChecked;
+   if(['daily','weekly','monthly'].includes(task.recurrence)){
+     const dates=Array.isArray(task.completedDates)?task.completedDates:[];
+     task.completedDates=nextChecked?[...new Set([...dates,day])]:dates.filter(date=>date!==day);
+   }else{
+     task.done=nextChecked;
+     task.completedAt=nextChecked?new Date().toISOString():'';
+   }
+   try{
+     persist();
+     render();
+     toast(nextChecked?'Task completed':'Task reopened');
+   }catch(error){
+     taskCheck.checked=!nextChecked;
+     toast('Could not save task. Check browser storage.');
+     console.error('GHLMP task completion failed:',error);
+   }
+   return;
+ }
+
  const editTaskButton=target.closest('[data-edittask]');if(editTaskButton){e.preventDefault();editTask(editTaskButton.dataset.edittask);return}
  const startTaskButton=target.closest('[data-starttask]');if(startTaskButton){e.preventDefault();if(timerTask===startTaskButton.dataset.starttask)stopTask();else startTask(startTaskButton.dataset.starttask);return}
  const editGoalButton=target.closest('[data-editgoal]');if(editGoalButton){e.preventDefault();editGoal(editGoalButton.dataset.editgoal);return}
